@@ -11,6 +11,8 @@
         "--device",
         "/dev/dri",
         "--group-add",
-        "video"
-    ]    
+        "video",
+        "--add-host",
+        "host.docker.internal:host-gateway"
+    ]
 }
