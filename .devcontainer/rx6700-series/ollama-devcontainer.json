@@ -1,0 +1,20 @@
+{
+    "name": "Ollama Container (RX6700 Series)",
+    "image": "ollama/ollama:rocm",
+    "containerEnv": {
+        "HSA_OVERRIDE_GFX_VERSION": "10.3.0",
+        "HCC_AMDGPU_TARGET": "gfx1030"
+    },
+    "runArgs": [
+        "--device",
+        "/dev/kfd",
+        "--device",
+        "/dev/dri",
+        "--group-add",
+        "video",
+        "-v",
+        "ollama:/root/.ollama",
+        "-p",
+        "11434:11434"
+    ]
+}
